@@ -165,7 +165,7 @@ function renderDeptTabs() {
         <div class="prompt-panel-dark" id="prompt-panel-${promptId}" data-prompt-id="${promptId}" data-default-text="${encodeURIComponent(item.text)}" data-improved-text="${encodeURIComponent(improvedText)}" style="margin-bottom: var(--spacing-md); text-align: left;">
           <div class="prompt-panel-header">
             <div>
-              <span class="prompt-panel-title">${item.title}</span>
+              <span class="prompt-panel-title">${item.title} <span class="prompt-edit-hint">✏️ 클릭하여 수정</span></span>
               ${item.situation ? `<div style="font-size: 12px; color: #a1a1a6; margin-top: 2px;">상황: ${item.situation}</div>` : ''}
             </div>
             <div class="prompt-panel-actions">
@@ -175,7 +175,7 @@ function renderDeptTabs() {
           </div>
 
           <!-- 기본 1단 뷰: 기본 설정 프롬프트 -->
-          <div class="prompt-panel-content">${displayText}</div>
+          <div class="prompt-panel-content" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">${displayText}</div>
 
           <!-- Side-by-Side 비교 뷰 (프롬프트 개선 클릭 시 표시) -->
           <div class="prompt-compare-view" style="display: none;">
@@ -186,7 +186,7 @@ function renderDeptTabs() {
                   <span class="compare-col-tag compare-tag-default">기본 설정 프롬프트</span>
                   <button type="button" class="copy-btn btn-mini-copy" data-target="#current-default-text-${promptId}">복사</button>
                 </div>
-                <div class="compare-col-body" id="current-default-text-${promptId}">${displayText}</div>
+                <div class="compare-col-body" id="current-default-text-${promptId}" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">${displayText}</div>
               </div>
 
               <!-- 오른쪽: 개선된 프롬프트 (AI 추천 고도화 버전) -->
@@ -195,7 +195,7 @@ function renderDeptTabs() {
                   <span class="compare-col-tag compare-tag-improved">개선된 프롬프트 (추천)</span>
                   <button type="button" class="copy-btn btn-mini-copy" data-target="#improved-text-${promptId}">복사</button>
                 </div>
-                <div class="compare-col-body" id="improved-text-${promptId}">${improvedText}</div>
+                <div class="compare-col-body" id="improved-text-${promptId}" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">${improvedText}</div>
               </div>
             </div>
           </div>

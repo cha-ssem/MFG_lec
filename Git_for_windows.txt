@@ -1,0 +1,59 @@
+git config --global user.name "cha-ssem"
+git config --global user.email "20246128deu@gmail.com"
+
+
+git config --global user.name "9CORE1"
+git config --global user.email "teacha99@gmail.com"
+git config --global --list
+git init
+
+@"
+.env
+node_modules/
+.DS_Store
+.txt
+"@ | Set-Content .gitignore
+
+
+git status
+git add .
+git commit -m "웹사이트 첫 업로드"
+git branch -M main
+
+git remote add origin https://github.com/cha-ssem/MFG_lec.git
+git remote add origin https://github.com/cha-ssem/creative.git
+git remote add origin https://github.com/cha-ssem/biz.git
+git remote add origin https://github.com/cha-ssem/I_skills.git
+
+git remote add origin https://github.com/9CORE1/contents.git
+git remote add origin https://github.com/9CORE1/oa_master.git
+git remote add origin https://github.com/9CORE1/chassem.git
+git remote add origin https://github.com/9CORE1/promptories.git
+git remote add origin https://github.com/9CORE1/promptmaker.git
+
+git remote -v
+git push -u origin main
+
+
+// git add . 경고 메세지 출력시
+git add -A
+
+// git push 경고메세지 출력시
+git pull --rebase origin main
+git push -u origin mains
+
+
+git status
+git add .
+git commit -m "수정 내용 설명"
+git push
+
+
+// 강제 업데이트
+git push -u origin main --force
+
+
+// 충돌 파일 수정후 다시 rebase
+git add .
+git rebase --continue
+git push -u origin main

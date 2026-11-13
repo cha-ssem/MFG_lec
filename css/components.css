@@ -2090,3 +2090,100 @@ button.floating-nav-link {
   }
 }
 
+/* ==========================================================================
+   역할 추천받기 단추 및 프롬프트 편집/복사 최적화 스타일
+   ========================================================================== */
+.hero-instructor-banner:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.hero-instructor-banner:active {
+  transform: scale(0.97);
+}
+
+.btn-role-recommend {
+  background-color: rgba(0, 102, 204, 0.15);
+  border: 1px solid var(--colors-primary-on-dark);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 980px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-role-recommend:hover {
+  background-color: rgba(0, 102, 204, 0.3);
+  border-color: #64b5f6;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 102, 204, 0.35);
+  text-decoration: none;
+}
+
+.btn-role-recommend:active {
+  transform: scale(0.96);
+}
+
+/* 프롬프트 텍스트 클릭 수정 인터랙션 */
+.prompt-panel-content[contenteditable="true"],
+.compare-col-body[contenteditable="true"] {
+  cursor: text;
+  transition: background-color 0.2s ease, outline 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
+
+.prompt-panel-content[contenteditable="true"]:hover,
+.compare-col-body[contenteditable="true"]:hover {
+  outline: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.prompt-panel-light .prompt-panel-content[contenteditable="true"]:hover {
+  outline: 1px dashed rgba(0, 102, 204, 0.35);
+}
+
+.prompt-panel-content[contenteditable="true"]:focus,
+.compare-col-body[contenteditable="true"]:focus {
+  outline: 2px solid var(--colors-primary);
+  outline-offset: -1px;
+  background-color: rgba(0, 102, 204, 0.08);
+}
+
+.prompt-panel-light .prompt-panel-content[contenteditable="true"]:focus {
+  background-color: #fbfdff;
+  outline: 2px solid var(--colors-primary);
+}
+
+/* 프롬프트 수정 상태 뱃지 */
+.prompt-edit-hint {
+  font-size: 11px;
+  font-weight: normal;
+  color: #8e8e93;
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  margin-left: 6px;
+  user-select: none;
+  cursor: default;
+  transition: all 0.2s ease;
+}
+
+.prompt-panel-light .prompt-edit-hint {
+  color: #636366;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.prompt-panel-dark.is-modified .prompt-edit-hint,
+.prompt-panel-light.is-modified .prompt-edit-hint {
+  color: #30d158;
+  background: rgba(48, 209, 88, 0.16);
+  border: 1px solid rgba(48, 209, 88, 0.3);
+  font-weight: 500;
+}

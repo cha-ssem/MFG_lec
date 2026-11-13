@@ -1,6 +1,6 @@
 /**
  * @file prompt-copy.js
- * @description 프롬프트 원클릭 복사 및 토스트 알림 컴포넌트
+ * @description 프롬프트 원클릭 복사, 텍스트 직접 수정(contenteditable) 및 토스트 알림 컴포넌트
  */
 
 /**
@@ -27,7 +27,7 @@ function showToast(message, type = 'success') {
     toast.classList.add('show');
   });
 
-  // 3초 후 자동 제거
+  // 2.5초 후 자동 제거
   setTimeout(() => {
     toast.classList.remove('show');
     setTimeout(() => {
@@ -39,11 +39,27 @@ function showToast(message, type = 'success') {
 }
 
 /**
+ * 텍스트 요소에서 줄바꿈이 보존된 순수 텍스트를 추출합니다.
+ * @param {HTMLElement} element - 텍스트 요소
+ * @returns {string}
+ */
+function extractPromptText(element) {
+  if (!element) return '';
+  if (element.value !== undefined) {
+    return element.value.trim();
+  }
+  // innerText는 렌더링된 줄바꿈(\n)을 그대로 보존합니다.
+  const rawText = element.innerText || element.textContent || '';
+  return rawText.trim();
+}
+
+/**
  * 텍스트를 클립보드에 복사하고 버튼 상태를 갱신합니다.
  * @param {string} text - 복사할 텍스트
  * @param {HTMLElement} [buttonElement=null] - 복사를 트리거한 버튼
+ * @param {boolean} [isEdited=false] - 사용자가 수정한 텍스트인지 여부
  */
-async function copyToClipboard(text, buttonElement = null) {
+async function copyToClipboard(text, buttonElement = null, isEdited = false) {
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
@@ -60,15 +76,19 @@ async function copyToClipboard(text, buttonElement = null) {
       document.body.removeChild(textArea);
     }
 
-    showToast('프롬프트가 클립보드에 복사되었습니다!');
+    if (isEdited) {
+      showToast('수정한 프롬프트가 클립보드에 복사되었습니다! ✨');
+    } else {
+      showToast('프롬프트가 클립보드에 복사되었습니다!');
+    }
 
     if (buttonElement) {
-      const originalText = buttonElement.innerHTML;
+      const originalHtml = buttonElement.innerHTML;
       buttonElement.innerHTML = '<span>✓</span> 복사완료!';
       buttonElement.classList.add('copied');
 
       setTimeout(() => {
-        buttonElement.innerHTML = originalText;
+        buttonElement.innerHTML = originalHtml;
         buttonElement.classList.remove('copied');
       }, 2000);
     }
@@ -87,31 +107,84 @@ function initCopyButtons() {
     if (!target) return;
 
     let textToCopy = '';
+    let isModified = false;
     const targetSelector = target.getAttribute('data-target');
 
     if (targetSelector) {
       const targetEl = document.querySelector(targetSelector);
       if (targetEl) {
-        textToCopy = targetEl.value !== undefined ? targetEl.value.trim() : targetEl.innerText.trim();
+        textToCopy = extractPromptText(targetEl);
+        const parentCol = targetEl.closest('.compare-col');
+        if (parentCol && parentCol.classList.contains('is-modified')) {
+          isModified = true;
+        }
       }
     } else {
       const panel = target.closest('.prompt-panel-dark, .prompt-panel-light, .prompt-box');
       if (panel) {
+        if (panel.classList.contains('is-modified')) {
+          isModified = true;
+        }
         const textarea = panel.querySelector('.prompt-edit-textarea');
         if (textarea && textarea.value) {
           textToCopy = textarea.value.trim();
         } else {
           const contentEl = panel.querySelector('.prompt-panel-content, .prompt-content');
-          if (contentEl) textToCopy = contentEl.innerText.trim();
+          if (contentEl) {
+            textToCopy = extractPromptText(contentEl);
+          }
         }
       }
     }
 
     if (textToCopy) {
-      copyToClipboard(textToCopy, target);
+      copyToClipboard(textToCopy, target, isModified);
     }
   });
 }
 
-// 스크립트 로드 시 버튼 이벤트 리스너 초기화
-document.addEventListener('DOMContentLoaded', initCopyButtons);
+/**
+ * 모든 프롬프트 블록 내 텍스트에 편집 가능(contenteditable) 속성 및 수정 감지 이벤트를 설정합니다.
+ */
+function initEditablePrompts() {
+  const promptTexts = document.querySelectorAll('.prompt-panel-content, .compare-col-body');
+  promptTexts.forEach((el) => {
+    if (!el.hasAttribute('contenteditable')) {
+      el.setAttribute('contenteditable', 'true');
+    }
+    el.setAttribute('spellcheck', 'false');
+    if (!el.getAttribute('title')) {
+      el.setAttribute('title', '클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.');
+    }
+
+    // 텍스트 수정 감지
+    if (!el.dataset.hasEditListener) {
+      el.dataset.hasEditListener = 'true';
+      el.addEventListener('input', () => {
+        const panel = el.closest('.prompt-panel-dark, .prompt-panel-light, .compare-col, .prompt-box');
+        if (panel) {
+          panel.classList.add('is-modified');
+          const hint = panel.querySelector('.prompt-edit-hint');
+          if (hint) {
+            hint.textContent = '✏️ 수정됨';
+          }
+        }
+      });
+    }
+  });
+}
+
+// 스크립트 로드 시 버튼 및 편집기 이벤트 리스너 초기화
+document.addEventListener('DOMContentLoaded', () => {
+  initCopyButtons();
+  initEditablePrompts();
+
+  // 부서별 탭 클릭 등 동적 렌더링 시에도 편집 기능이 유지되도록 감시
+  const deptContent = document.getElementById('deptTabContent');
+  if (deptContent) {
+    const observer = new MutationObserver(() => {
+      initEditablePrompts();
+    });
+    observer.observe(deptContent, { childList: true, subtree: true });
+  }
+});

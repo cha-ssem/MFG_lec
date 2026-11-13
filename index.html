@@ -108,9 +108,10 @@
             <button class="timer-btn" id="timerReset" title="초기화">↺</button>
           </div>
           <div style="display: flex; gap: 2px;">
-            <button class="timer-btn timer-preset-btn" data-minutes="3">3m</button>
             <button class="timer-btn timer-preset-btn" data-minutes="5">5m</button>
             <button class="timer-btn timer-preset-btn" data-minutes="10">10m</button>
+            <button class="timer-btn timer-preset-btn" data-minutes="30">30m</button>
+            <button class="timer-btn timer-preset-btn" data-minutes="50">50m</button>
           </div>
         </div>
       </div>
@@ -131,16 +132,27 @@
             내일 당장 업무에 쓰는 생성형 AI<br>프롬프트 설계부터 엑셀 자동화, 입출고 시스템까지
           </p>
 
-          <!-- 강사 포트폴리오 및 강의 목표 배너 -->
-          <a href="https://chassem.ai.kr" target="_blank" rel="noopener noreferrer" class="hero-instructor-banner"
-            style="display: inline-flex; align-items: center; gap: 12px; background: var(--colors-canvas-parchment); padding: 8px 18px; border-radius: var(--rounded-pill); margin-top: 14px; font-size: 14px; text-decoration: none; color: inherit; transition: background-color var(--transition-fast), transform var(--transition-fast);"
-            title="차은정 강사 프로필 및 강의자료 LINKTREE (chassem.ai.kr) 바로가기">
-            <span style="font-weight: 600; color: var(--colors-ink);">강사 차은정</span>
-            <span style="color: var(--colors-hairline);">|</span>
-            <span style="color: var(--colors-primary); font-weight: 500;">
-              강사 프로필 및 강의자료 LINKTREE 보기 ↗
-            </span>
-          </a>
+          <!-- 강사 포트폴리오 및 실습 시스템 배너 -->
+          <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+            <a href="https://chassem.ai.kr" target="_blank" rel="noopener noreferrer" class="hero-instructor-banner"
+              style="display: inline-flex; align-items: center; gap: 12px; background: var(--colors-canvas-parchment); padding: 8px 18px; border-radius: var(--rounded-pill); font-size: 14px; text-decoration: none; color: inherit; transition: background-color var(--transition-fast), transform var(--transition-fast);"
+              title="차은정 강사 프로필 및 강의자료 LINKTREE (chassem.ai.kr) 바로가기">
+              <span style="font-weight: 600; color: var(--colors-ink);">강사 차은정</span>
+              <span style="color: var(--colors-hairline);">|</span>
+              <span style="color: var(--colors-primary); font-weight: 500;">
+                강사 프로필 및 강의자료 LINKTREE 보기 ↗
+              </span>
+            </a>
+            <a href="https://cha-ssem.github.io/inventory/" target="_blank" rel="noopener noreferrer" class="hero-instructor-banner"
+              style="display: inline-flex; align-items: center; gap: 12px; background: var(--colors-canvas-parchment); padding: 8px 18px; border-radius: var(--rounded-pill); font-size: 14px; text-decoration: none; color: inherit; transition: background-color var(--transition-fast), transform var(--transition-fast);"
+              title="부품·점검 통합관리 시스템 데모 웹페이지 열기">
+              <span style="font-weight: 600; color: var(--colors-ink);">작업 미리보기</span>
+              <span style="color: var(--colors-hairline);">|</span>
+              <span style="color: var(--colors-primary); font-weight: 500;">
+                부품·점검 통합관리 시스템 열기 ↗
+              </span>
+            </a>
+          </div>
 
         </div>
 
@@ -185,9 +197,13 @@
           </p>
 
           <div class="tile-cta-group">
+            <a href="https://huggingface.co/spaces/Xenova/the-tokenizer-playground" target="_blank" rel="noopener noreferrer"
+              class="btn btn-primary">
+              토크(Token) 이해하기 ↗
+            </a>
             <a href="https://claude.ai" target="_blank" rel="noopener noreferrer"
               class="btn btn-primary">
-              실습 도구: Claude 웹 서비스 (https://claude.ai) ↗
+              Claude 웹 서비스 (https://claude.ai) ↗
             </a>
             <a href="https://cha-ssem.github.io/inventory/" target="_blank" rel="noopener noreferrer"
               class="btn btn-primary">
@@ -239,16 +255,22 @@
               <h3 style="font-size: 21px; font-weight: 600; color: #ffffff; margin: 0;">실무 프롬프트 4단계 필수 공식</h3>
               <span style="display: inline-block; font-size: 13px; color: var(--colors-primary-on-dark);">클릭 시 인포그래픽 확대</span>
             </div>
-            <div class="sample-file-badge">
-              <div class="sample-file-info">
-                <span class="preview-icon">📄</span>
-                <span class="preview-filename">prompt-worksheet.pdf</span>
-              </div>
-              <div class="sample-file-actions">
-                <a href="handout/prompt-worksheet.pdf" download="prompt-worksheet.pdf" target="_blank"
-                  class="badge-action-btn badge-btn-download" title="실습용 프롬프트 워크시트 PDF 다운로드">
-                  ⬇️ 다운로드
-                </a>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <a href="https://chatgpt.com/share/6af2a51a-ad40-83e8-9df4-207f34865f29" target="_blank" rel="noopener noreferrer"
+                class="badge-action-btn btn-role-recommend" title="ChatGPT 역할 추천받기 프롬프트 공유 링크로 이동">
+                <span>🎯</span> 역할 추천받기 ↗
+              </a>
+              <div class="sample-file-badge">
+                <div class="sample-file-info">
+                  <span class="preview-icon">📄</span>
+                  <span class="preview-filename">prompt-worksheet.pdf</span>
+                </div>
+                <div class="sample-file-actions">
+                  <a href="handout/prompt-worksheet.pdf" download="prompt-worksheet.pdf" target="_blank"
+                    class="badge-action-btn badge-btn-download" title="실습용 프롬프트 워크시트 PDF 다운로드">
+                    ⬇️ 다운로드
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -334,10 +356,10 @@
           <!-- Step 1 -->
           <div class="prompt-panel-dark">
             <div class="prompt-panel-header">
-              <span class="prompt-panel-title">STEP 1 : 사진 속 품목 추출</span>
+              <span class="prompt-panel-title">STEP 1 : 사진 속 품목 추출 <span class="prompt-edit-hint">✏️ 클릭하여 수정</span></span>
               <button class="copy-btn">복사</button>
             </div>
-            <div class="prompt-panel-content">첨부한 거래명세서의 품목 표를 읽어서 표로 만들어줘.
+            <div class="prompt-panel-content" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">첨부한 거래명세서의 품목 표를 읽어서 표로 만들어줘.
 열: 귀사 품번, 공급사 코드, 품명, 규격, 단위, 수량
 단가와 금액은 빼줘.
 표 위에 명세서 번호, 거래 일자, 공급자 상호를 따로 적어줘.
@@ -347,24 +369,24 @@
           <!-- Step 2 -->
           <div class="prompt-panel-dark">
             <div class="prompt-panel-header">
-              <span class="prompt-panel-title">STEP 2 : 엑셀 복사용 탭 구분 변환</span>
+              <span class="prompt-panel-title">STEP 2 : 엑셀 복사용 탭 구분 변환 <span class="prompt-edit-hint">✏️ 클릭하여 수정</span></span>
               <button class="copy-btn">복사</button>
             </div>
-            <div class="prompt-panel-content">이 표를 엑셀에 바로 붙여넣을 수 있게 탭(Tab)으로 구분한 텍스트 형식으로 다시 보여줘.</div>
+            <div class="prompt-panel-content" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">이 표를 엑셀에 바로 붙여넣을 수 있게 탭(Tab)으로 구분한 텍스트 형식으로 다시 보여줘.</div>
           </div>
 
           <!-- Step 3 (노션 추가 핵심 프롬프트: 검증) -->
           <div class="prompt-panel-dark" style="border-left: 3px solid #ff9f0a;">
             <div class="prompt-panel-header">
               <div>
-                <span class="prompt-panel-title">STEP 3 : 원문 대조 검증 (합계 수량 비교)</span>
+                <span class="prompt-panel-title">STEP 3 : 원문 대조 검증 (합계 수량 비교) <span class="prompt-edit-hint">✏️ 클릭하여 수정</span></span>
                 <span
                   style="font-size: 11px; background: rgba(255, 159, 10, 0.2); color: #ff9f0a; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">환각
                   방지 검산</span>
               </div>
               <button class="copy-btn">복사</button>
             </div>
-            <div class="prompt-panel-content">표의 행 수와 수량 합계를 알려줘. 그리고 서류 아래쪽 합계 칸에 적힌 수량과 같은지 비교해줘.</div>
+            <div class="prompt-panel-content" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">표의 행 수와 수량 합계를 알려줘. 그리고 서류 아래쪽 합계 칸에 적힌 수량과 같은지 비교해줘.</div>
           </div>
         </div>
 
@@ -486,10 +508,10 @@
 
           <div class="prompt-panel-light">
             <div class="prompt-panel-header">
-              <span class="prompt-panel-title">PROMPT : 데이터 표준화 & 정제 규칙</span>
+              <span class="prompt-panel-title">PROMPT : 데이터 표준화 & 정제 규칙 <span class="prompt-edit-hint">✏️ 클릭하여 수정</span></span>
               <button class="copy-btn">복사</button>
             </div>
-            <div class="prompt-panel-content">첨부한 엑셀의 '부품목록' 시트는 여러 사람이 입력해서 표기가 제각각이야. 아래 규칙으로 정리해서 엑셀 파일로 돌려줘.
+            <div class="prompt-panel-content" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">첨부한 엑셀의 '부품목록' 시트는 여러 사람이 입력해서 표기가 제각각이야. 아래 규칙으로 정리해서 엑셀 파일로 돌려줘.
 1. 품번은 SK-분류-세자리번호 형식 (예: SK-AD-005). 대문자, 공백 없이.
 2. 품번이 같은 행은 하나만 남겨.
 3. 빈 행과 메모 행은 지워.
@@ -503,10 +525,10 @@
           <!-- 열 이동 및 단가표 수식 프롬프트 -->
           <div class="prompt-panel-light" style="margin-top: var(--spacing-md);">
             <div class="prompt-panel-header">
-              <span class="prompt-panel-title">PROMPT : 열 이동 및 단가표 매칭 수식</span>
+              <span class="prompt-panel-title">PROMPT : 열 이동 및 단가표 매칭 수식 <span class="prompt-edit-hint">✏️ 클릭하여 수정</span></span>
               <button class="copy-btn">복사</button>
             </div>
-            <div class="prompt-panel-content">현재 I열의 내용을 J열로 이동 후 다음 작업을 수행해줘. 엑셀에서 쓸 수 있는 함수로 알려줘. '부품목록' 시트 A열 품번으로 '단가표' 시트(A열 품번, B열 단가)에서 단가를 찾아 I열에 넣는 수식. 단가가 없으면 '단가 없음'이라고 나오도록</div>
+            <div class="prompt-panel-content" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">현재 I열의 내용을 J열로 이동 후 다음 작업을 수행해줘. 엑셀에서 쓸 수 있는 함수로 알려줘. '부품목록' 시트 A열 품번으로 '단가표' 시트(A열 품번, B열 단가)에서 단가를 찾아 I열에 넣는 수식. 단가가 없으면 '단가 없음'이라고 나오도록</div>
           </div>
         </div>
 
@@ -564,19 +586,19 @@
             <!-- 프롬프트 1 : 조건부 서식 설정 -->
             <div class="prompt-panel-light">
               <div class="prompt-panel-header">
-                <span class="prompt-panel-title">PROMPT : 조건부 서식 설정</span>
+                <span class="prompt-panel-title">PROMPT : 조건부 서식 설정 <span class="prompt-edit-hint">✏️ 클릭하여 수정</span></span>
                 <button class="copy-btn">복사</button>
               </div>
-              <div class="prompt-panel-content">확인필요 항목에 작성된 내용이 있으면 그 행 전체를 연한 빨강으로 칠하는 조건부 서식을 설정하고 싶어.</div>
+              <div class="prompt-panel-content" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">확인필요 항목에 작성된 내용이 있으면 그 행 전체를 연한 빨강으로 칠하는 조건부 서식을 설정하고 싶어.</div>
             </div>
 
             <!-- 프롬프트 2 : 차트 제안 받기 -->
             <div class="prompt-panel-light">
               <div class="prompt-panel-header">
-                <span class="prompt-panel-title">PROMPT : 차트 제안 받기</span>
+                <span class="prompt-panel-title">PROMPT : 차트 제안 받기 <span class="prompt-edit-hint">✏️ 클릭하여 수정</span></span>
                 <button class="copy-btn">복사</button>
               </div>
-              <div class="prompt-panel-content">부품목록 표 내용을 활용하여 차트로 표시하면 좋을 부분이 있는지 검토해보고, 차트로 표시할 내용을 제안해줘.</div>
+              <div class="prompt-panel-content" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">부품목록 표 내용을 활용하여 차트로 표시하면 좋을 부분이 있는지 검토해보고, 차트로 표시할 내용을 제안해줘.</div>
             </div>
           </div>
         </div>
@@ -752,10 +774,10 @@
 
           <div class="prompt-panel-dark">
             <div class="prompt-panel-header">
-              <span class="prompt-panel-title">PROMPT : 단일 HTML 입출고 웹페이지 시스템 전체 생성</span>
+              <span class="prompt-panel-title">PROMPT : 단일 HTML 입출고 웹페이지 시스템 전체 생성 <span class="prompt-edit-hint">✏️ 클릭하여 수정</span></span>
               <button class="copy-btn">복사</button>
             </div>
-            <div class="prompt-panel-content">자동차 플라스틱 부품 제조 중소기업에서 쓸 "부품 입출고관리" 웹페이지를 HTML 파일 하나로 만들어줘.
+            <div class="prompt-panel-content" contenteditable="true" spellcheck="false" title="클릭하여 내용을 직접 수정한 후 복사할 수 있습니다.">자동차 플라스틱 부품 제조 중소기업에서 쓸 "부품 입출고관리" 웹페이지를 HTML 파일 하나로 만들어줘.
 화면은 한국어, 큰 글씨와 높은 대비로 해줘. 프로젝터로도 읽히고 휴대폰 화면(400px)에서도 쓸 수 있어야 해.
 데이터는 브라우저 저장소(localStorage)에 저장하고, 인터넷 없이 동작해야 해.
 [데이터]- 부품: 품번, 품명, 규격, 단위, 안전재고, 보관 위치, 사용 여부- 입출고 기록: ID, 구분(입고/출고/취소), 품번, 수량, 거래처 또는 사용처, 작업자, 메모, 원래 기록 ID(취소일 때), 일시- 현재고는 따로 저장하지 말고 기록을 합산해서 계산해. 기록은 수정하거나 지우지 않고 추가만 해.

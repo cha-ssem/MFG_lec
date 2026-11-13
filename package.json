@@ -1,0 +1,14 @@
+{
+  "name": "manufacture_lec",
+  "version": "1.0.0",
+  "description": "제조 데이터 분석 및 대시보드 강의 웹페이지",
+  "scripts": {
+    "start": "live-server --port=3000",
+    "dev": "live-server --port=3000",
+    "serve": "serve -l 3000 ."
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.4"
+  }
+}
